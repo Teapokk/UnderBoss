@@ -1,6 +1,6 @@
--- UnderBoss Main Script
+-- UnderBoss Main Script (expanded)
 -- Generates 2000 original dialog lines at runtime and provides a boss framework for Roblox
--- Author: Copilot-style generator for Teapokk
+-- Author: Copilot-style generator for Teapokk (expanded to include Papyrus, Sans, Undyne, Asgore, Flowey)
 -- This LocalScript is intended to be placed in StarterPlayerScripts or a LocalScript context
 
 local Workspace = game:GetService("Workspace")
@@ -30,7 +30,12 @@ local soundIds = {
     gasterCharge = "rbxassetid://81790357479892",
     gasterFire = "rbxassetid://74342302393664",
     megalovania = "rbxassetid://15689445000",
-    death = "rbxassetid://8391420364"
+    death = "rbxassetid://8391420364",
+    papyrusBone = "rbxassetid://1234567890",
+    sansChime = "rbxassetid://2233445566",
+    undyneSplash = "rbxassetid://3344556677",
+    asgoreRoar = "rbxassetid://4455667788",
+    floweyLaugh = "rbxassetid://5566778899"
 }
 
 -- ============================
@@ -74,14 +79,19 @@ end
 
 local phraseStarts = {
     "It's a fine day for a fight.", "You entered the arena.", "Now then.", "I won't go easy.", "Prepare yourself.",
-    "That's not very nice.", "Ha! Try harder.", "OK.", "Listen to me.", "Just, please be careful."
+    "That's not very nice.", "Ha! Try harder.", "OK.", "Listen to me.", "Just, please be careful.",
+    "Heh.", "You look familiar.", "So this is your choice.", "Interesting.", "Keep your guard up.",
+    "Don't be hasty.", "Focus.", "I remember this tune.", "This feels heavy.", "There is meaning here."
 }
 local phraseMiddles = {
     "The ground feels different here.", "You seem determined.", "This won't end well for you.", "You can't dodge forever.",
-    "Not all things can be fixed.", "You have to try.", "Focus on your soul.", "Don't lose heart.", "Keep moving.", "Time flows differently."
+    "Not all things can be fixed.", "You have to try.", "Focus on your soul.", "Don't lose heart.", "Keep moving.", "Time flows differently.",
+    "Bones rattle in the distance.", "The water remembers.", "A roar echoes.", "The stars are distant.", "Light flickers.",
+    "A plan forms.", "The crowd is silent.", "The room seems smaller.", "Shadows shift.", "A laugh echoes.",
 }
 local phraseEnds = {
-    "Good luck.", "Let's go.", "Now!", "Too slow.", "Is that all?", "Not bad.", "Again.", "Impossible.", "Stay sharp.", "And... fight."
+    "Good luck.", "Let's go.", "Now!", "Too slow.", "Is that all?", "Not bad.", "Again.", "Impossible.", "Stay sharp.", "And... fight.",
+    "Try that again.", "I expected more.", "Don't be afraid.", "Don't be cruel.", "Keep it up.", "Stand tall.", "I'm waiting.", "That's curious.", "We continue.", "This matters."
 }
 
 local function generateDialogLines(n)
@@ -155,6 +165,41 @@ local sansSprite = {
     {1,2,2,4,2,2,1},
     {1,2,4,4,4,2,1},
     {0,1,2,2,2,1,0},
+    {0,0,1,1,1,0,0}
+}
+
+local papyrusSprite = {
+    {0,1,1,0,0,1,1,0},
+    {1,2,2,1,1,2,2,1},
+    {1,2,3,2,2,3,2,1},
+    {0,1,2,2,2,2,1,0},
+    {0,0,1,1,1,1,0,0}
+}
+
+local undyneSprite = {
+    {0,0,1,1,1,0,0},
+    {0,1,4,4,4,1,0},
+    {1,4,3,3,3,4,1},
+    {1,4,3,5,3,4,1},
+    {0,1,4,4,4,1,0},
+    {0,0,1,1,1,0,0}
+}
+
+local asgoreSprite = {
+    {0,0,1,1,1,0,0},
+    {0,1,5,5,5,1,0},
+    {1,5,3,3,3,5,1},
+    {1,5,3,6,3,5,1},
+    {0,1,5,5,5,1,0},
+    {0,0,1,1,1,0,0}
+}
+
+local floweySprite = {
+    {0,0,1,1,1,0,0},
+    {0,1,3,3,3,1,0},
+    {1,3,4,5,4,3,1},
+    {1,3,4,6,4,3,1},
+    {0,1,3,3,3,1,0},
     {0,0,1,1,1,0,0}
 }
 
@@ -366,13 +411,528 @@ function Toriel:Start()
         end)
     end)
 
-    -- Simple player-rescue: after 20 seconds, end battle
+    -- Simple player-rescue: after 60 seconds, end battle
     task.spawn(function()
         task.wait(60)
         active = false
         cleanupBattleGui()
     end)
 
+end
+
+-- ============================
+-- Papyrus boss implementation
+-- ============================
+
+local Papyrus = {}
+
+function Papyrus:Start()
+    cleanupBattleGui()
+    local folder, center = createArena(36, Color3.fromRGB(30,30,60))
+    local gui = Instance.new("ScreenGui", playerGui)
+    gui.Name = makeGuiName("BattleUI")
+
+    local dialogFrame = Instance.new("Frame", gui)
+    dialogFrame.Size = UDim2.new(0.6,0,0.22,0)
+    dialogFrame.Position = UDim2.new(0.2,0,0.68,0)
+    dialogFrame.BackgroundColor3 = Color3.fromRGB(20,20,60)
+    dialogFrame.BorderSizePixel = 4
+    dialogFrame.BorderColor3 = Color3.fromRGB(255,255,255)
+
+    local dialogText = Instance.new("TextLabel", dialogFrame)
+    dialogText.Size = UDim2.new(0.95,0,0.85,0)
+    dialogText.Position = UDim2.new(0.025,0,0.05,0)
+    dialogText.BackgroundTransparency = 1
+    dialogText.TextColor3 = Color3.fromRGB(240,240,240)
+    dialogText.TextScaled = true
+    dialogText.Font = Enum.Font.Garamond
+    dialogText.TextXAlignment = Enum.TextXAlignment.Left
+    dialogText.TextYAlignment = Enum.TextYAlignment.Top
+    dialogText.Text = ""
+
+    local artFolder = Instance.new("Folder", folder)
+    artFolder.Name = "PapyrusArt"
+    renderPixelArt(artFolder, center + Vector3.new(-6,16,12), papyrusSprite, 1.2, 12)
+
+    local function typeText(txt)
+        dialogText.Text = ""
+        for i=1,#txt do
+            dialogText.Text = string.sub(txt,1,i)
+            local ch = string.sub(txt,i,i)
+            if ch ~= ' ' then
+                playSound(soundIds.textBlip, 0.16, 1, dialogFrame)
+            end
+            task.wait(0.02)
+        end
+    end
+
+    local active = true
+
+    local bonesFolder = Instance.new("Folder", folder)
+    bonesFolder.Name = "Bones"
+
+    local function spawnBone(xOff, yOff, speed, damage)
+        local b = Instance.new("Part", bonesFolder)
+        b.Size = Vector3.new(1.2,1.2,1.2)
+        b.Position = center + Vector3.new(xOff, yOff, 6)
+        b.Anchored = false
+        b.CanCollide = false
+        b.BrickColor = BrickColor.new("Institutional white")
+        local bv = Instance.new("BodyVelocity", b)
+        bv.Velocity = Vector3.new((root.Position.X - b.Position.X) * speed, 0, -20)
+        bv.MaxForce = Vector3.new(1e5,1e5,1e5)
+        Debris:AddItem(b, 3)
+        task.spawn(function()
+            local life = 0
+            while b.Parent and life < 3 do
+                if (root.Position - b.Position).Magnitude < 3 then
+                    applyAoE(b.Position, 2, damage)
+                    b:Destroy()
+                    break
+                end
+                life = life + 0.15
+                task.wait(0.15)
+            end
+        end)
+    end
+
+    local function papyrusAttack()
+        typeText("NYEH-HEH-HEH! Papyrus summons a barrage of bones!")
+        playSound(soundIds.papyrusBone, 0.9)
+        for i=1,8 do
+            spawnBone(-16 + i*4, 12, 0.5, 8)
+            task.wait(0.18)
+        end
+    end
+
+    task.spawn(function()
+        local idx = 1
+        while active do
+            typeText(dialogLines[(idx % #dialogLines) + 1])
+            task.wait(0.6)
+            papyrusAttack()
+            idx = idx + 1
+            task.wait(1.6)
+        end
+    end)
+
+    hum.Died:Connect(function()
+        active = false
+        cleanupBattleGui()
+        playSound(soundIds.death, 1.0)
+    end)
+
+    task.spawn(function()
+        task.wait(55)
+        active = false
+        cleanupBattleGui()
+    end)
+end
+
+-- ============================
+-- Sans boss implementation (skeletal, with teleporting bones and a tricky pattern)
+-- ============================
+
+local Sans = {}
+
+function Sans:Start()
+    cleanupBattleGui()
+    local folder, center = createArena(38, Color3.fromRGB(10,10,10))
+    local gui = Instance.new("ScreenGui", playerGui)
+    gui.Name = makeGuiName("BattleUI")
+
+    local dialogFrame = Instance.new("Frame", gui)
+    dialogFrame.Size = UDim2.new(0.6,0,0.22,0)
+    dialogFrame.Position = UDim2.new(0.2,0,0.68,0)
+    dialogFrame.BackgroundColor3 = Color3.fromRGB(5,5,5)
+    dialogFrame.BorderSizePixel = 2
+    dialogFrame.BorderColor3 = Color3.fromRGB(200,200,200)
+
+    local dialogText = Instance.new("TextLabel", dialogFrame)
+    dialogText.Size = UDim2.new(0.95,0,0.85,0)
+    dialogText.Position = UDim2.new(0.025,0,0.05,0)
+    dialogText.BackgroundTransparency = 1
+    dialogText.TextColor3 = Color3.fromRGB(200,200,200)
+    dialogText.TextScaled = true
+    dialogText.Font = Enum.Font.ArialBold
+    dialogText.TextXAlignment = Enum.TextXAlignment.Left
+    dialogText.TextYAlignment = Enum.TextYAlignment.Top
+    dialogText.Text = ""
+
+    local artFolder = Instance.new("Folder", folder)
+    artFolder.Name = "SansArt"
+    renderPixelArt(artFolder, center + Vector3.new(6,16,12), sansSprite, 1.2, 12)
+
+    local function typeText(txt)
+        dialogText.Text = ""
+        for i=1,#txt do
+            dialogText.Text = string.sub(txt,1,i)
+            local ch = string.sub(txt,i,i)
+            if ch ~= ' ' then
+                playSound(soundIds.textBlip, 0.14, 1, dialogFrame)
+            end
+            task.wait(0.02)
+        end
+    end
+
+    local active = true
+
+    local function boneSlashPattern()
+        typeText("Sans bends space and summons errant bones.")
+        playSound(soundIds.sansChime, 0.9)
+        for i=1,6 do
+            local angle = (i / 6) * math.pi * 2
+            local b = Instance.new("Part", folder)
+            b.Size = Vector3.new(1.4,1.4,1.4)
+            b.Position = center + Vector3.new(math.cos(angle)*18, 12, math.sin(angle)*8 + 6)
+            b.Anchored = true
+            b.BrickColor = BrickColor.new("White")
+            Debris:AddItem(b, 2)
+            task.spawn(function()
+                local t0 = 0
+                while b.Parent and t0 < 2 do
+                    local dir = (root.Position - b.Position).Unit
+                    b.Position = b.Position + dir * 1.8
+                    if (root.Position - b.Position).Magnitude < 2.4 then
+                        applyAoE(b.Position, 2.4, 14)
+                        b:Destroy()
+                        break
+                    end
+                    t0 = t0 + 0.08
+                    task.wait(0.08)
+                end
+            end)
+            task.wait(0.18)
+        end
+    end
+
+    -- Teleport trick to disorient
+    local function sansTeleport()
+        typeText("He flickers in and out of existence.")
+        local old = camera.CFrame
+        camera.CameraType = Enum.CameraType.Scriptable
+        for i=1,3 do
+            local off = Vector3.new((math.random()-0.5)*20, 20, (math.random()-0.5)*20)
+            camera.CFrame = CFrame.new(root.Position + off)
+            playSound(soundIds.sansChime, 0.6)
+            task.wait(0.18)
+        end
+        camera.CFrame = old
+        camera.CameraType = Enum.CameraType.Custom
+    end
+
+    task.spawn(function()
+        local idx = 1
+        while active do
+            if idx % 3 == 0 then
+                sansTeleport()
+            else
+                boneSlashPattern()
+            end
+            typeText(dialogLines[(idx % #dialogLines) + 1])
+            idx = idx + 1
+            task.wait(1.2)
+        end
+    end)
+
+    hum.Died:Connect(function()
+        active = false
+        cleanupBattleGui()
+        playSound(soundIds.death, 1.0)
+    end)
+
+    task.spawn(function()
+        task.wait(70)
+        active = false
+        cleanupBattleGui()
+    end)
+end
+
+-- ============================
+-- Undyne boss implementation (spear projectiles and water effects)
+-- ============================
+
+local Undyne = {}
+
+function Undyne:Start()
+    cleanupBattleGui()
+    local folder, center = createArena(44, Color3.fromRGB(10,40,80))
+    local gui = Instance.new("ScreenGui", playerGui)
+    gui.Name = makeGuiName("BattleUI")
+
+    local dialogFrame = Instance.new("Frame", gui)
+    dialogFrame.Size = UDim2.new(0.6,0,0.22,0)
+    dialogFrame.Position = UDim2.new(0.2,0,0.68,0)
+    dialogFrame.BackgroundColor3 = Color3.fromRGB(10,40,80)
+    dialogFrame.BorderSizePixel = 4
+    dialogFrame.BorderColor3 = Color3.fromRGB(255,255,255)
+
+    local dialogText = Instance.new("TextLabel", dialogFrame)
+    dialogText.Size = UDim2.new(0.95,0,0.85,0)
+    dialogText.Position = UDim2.new(0.025,0,0.05,0)
+    dialogText.BackgroundTransparency = 1
+    dialogText.TextColor3 = Color3.fromRGB(220,220,255)
+    dialogText.TextScaled = true
+    dialogText.Font = Enum.Font.Garamond
+    dialogText.TextXAlignment = Enum.TextXAlignment.Left
+    dialogText.TextYAlignment = Enum.TextYAlignment.Top
+    dialogText.Text = ""
+
+    local artFolder = Instance.new("Folder", folder)
+    artFolder.Name = "UndyneArt"
+    renderPixelArt(artFolder, center + Vector3.new(0,18,12), undyneSprite, 1.3, 12)
+
+    local function typeText(txt)
+        dialogText.Text = ""
+        for i=1,#txt do
+            dialogText.Text = string.sub(txt,1,i)
+            local ch = string.sub(txt,i,i)
+            if ch ~= ' ' then
+                playSound(soundIds.textBlip, 0.18, 1, dialogFrame)
+            end
+            task.wait(0.03)
+        end
+    end
+
+    local active = true
+
+    local function throwSpear(angle, speed, damage)
+        local spear = Instance.new("Part", folder)
+        spear.Size = Vector3.new(1.2,1.2,4)
+        spear.CFrame = CFrame.new(center + Vector3.new(math.cos(angle)*18, 10, math.sin(angle)*6 + 6), root.Position)
+        spear.Anchored = false
+        spear.BrickColor = BrickColor.new("Bright red")
+        spear.Material = Enum.Material.Neon
+        local bv = Instance.new("BodyVelocity", spear)
+        bv.Velocity = (root.Position - spear.Position).Unit * speed + Vector3.new(0,0,-10)
+        bv.MaxForce = Vector3.new(1e5,1e5,1e5)
+        Debris:AddItem(spear, 3)
+        task.spawn(function()
+            while spear.Parent do
+                if (root.Position - spear.Position).Magnitude < 3 then
+                    applyAoE(spear.Position, 2.6, damage)
+                    spear:Destroy()
+                    break
+                end
+                task.wait(0.06)
+            end
+        end)
+    end
+
+    local function undyneRush()
+        typeText("Undyne charges with fierce determination!")
+        playSound(soundIds.undyneSplash, 0.9)
+        for i=1,10 do
+            throwSpear(math.rad(i*36), 80, 12)
+            task.wait(0.12)
+        end
+    end
+
+    task.spawn(function()
+        local idx = 1
+        while active do
+            typeText(dialogLines[(idx % #dialogLines) + 1])
+            task.wait(0.4)
+            undyneRush()
+            idx = idx + 1
+            task.wait(1.8)
+        end
+    end)
+
+    hum.Died:Connect(function()
+        active = false
+        cleanupBattleGui()
+        playSound(soundIds.death, 1.1)
+    end)
+
+    task.spawn(function()
+        task.wait(65)
+        active = false
+        cleanupBattleGui()
+    end)
+end
+
+-- ============================
+-- Asgore boss implementation (heavy attacks and area control)
+-- ============================
+
+local Asgore = {}
+
+function Asgore:Start()
+    cleanupBattleGui()
+    local folder, center = createArena(50, Color3.fromRGB(40,10,10))
+    local gui = Instance.new("ScreenGui", playerGui)
+    gui.Name = makeGuiName("BattleUI")
+
+    local dialogFrame = Instance.new("Frame", gui)
+    dialogFrame.Size = UDim2.new(0.6,0,0.22,0)
+    dialogFrame.Position = UDim2.new(0.2,0,0.68,0)
+    dialogFrame.BackgroundColor3 = Color3.fromRGB(40,10,10)
+    dialogFrame.BorderSizePixel = 6
+    dialogFrame.BorderColor3 = Color3.fromRGB(255,200,200)
+
+    local dialogText = Instance.new("TextLabel", dialogFrame)
+    dialogText.Size = UDim2.new(0.95,0,0.85,0)
+    dialogText.Position = UDim2.new(0.025,0,0.05,0)
+    dialogText.BackgroundTransparency = 1
+    dialogText.TextColor3 = Color3.fromRGB(255,200,200)
+    dialogText.TextScaled = true
+    dialogText.Font = Enum.Font.Garamond
+    dialogText.TextXAlignment = Enum.TextXAlignment.Left
+    dialogText.TextYAlignment = Enum.TextYAlignment.Top
+    dialogText.Text = ""
+
+    local artFolder = Instance.new("Folder", folder)
+    artFolder.Name = "AsgoreArt"
+    renderPixelArt(artFolder, center + Vector3.new(0,18,12), asgoreSprite, 1.6, 12)
+
+    local function typeText(txt)
+        dialogText.Text = ""
+        for i=1,#txt do
+            dialogText.Text = string.sub(txt,1,i)
+            local ch = string.sub(txt,i,i)
+            if ch ~= ' ' then
+                playSound(soundIds.textBlip, 0.22, 1, dialogFrame)
+            end
+            task.wait(0.03)
+        end
+    end
+
+    local active = true
+
+    local function slamWave(strength)
+        typeText("Asgore raises his trident and slams the ground.")
+        playSound(soundIds.asgoreRoar, 1.0)
+        for i=1,6 do
+            local ring = Instance.new("Part", folder)
+            ring.Size = Vector3.new(1,1,1)
+            ring.Position = center + Vector3.new(0, 2, 0)
+            ring.Anchored = true
+            ring.Transparency = 0.8
+            ring.BrickColor = BrickColor.new("Really red")
+            local scale = i * 6 * strength
+            ring.Size = Vector3.new(scale,1,scale)
+            Debris:AddItem(ring, 0.9)
+            applyAoE(center, scale/2, 10 * strength)
+            task.wait(0.18)
+        end
+    end
+
+    task.spawn(function()
+        local idx = 1
+        while active do
+            typeText(dialogLines[(idx % #dialogLines) + 1])
+            task.wait(0.6)
+            slamWave(1 + ((idx % 3) * 0.5))
+            idx = idx + 1
+            task.wait(2.0)
+        end
+    end)
+
+    hum.Died:Connect(function()
+        active = false
+        cleanupBattleGui()
+        playSound(soundIds.death, 1.3)
+    end)
+
+    task.spawn(function()
+        task.wait(90)
+        active = false
+        cleanupBattleGui()
+    end)
+end
+
+-- ============================
+-- Flowey boss implementation (tricky, random patterns and transformations)
+-- ============================
+
+local Flowey = {}
+
+function Flowey:Start()
+    cleanupBattleGui()
+    local folder, center = createArena(42, Color3.fromRGB(40,40,10))
+    local gui = Instance.new("ScreenGui", playerGui)
+    gui.Name = makeGuiName("BattleUI")
+
+    local dialogFrame = Instance.new("Frame", gui)
+    dialogFrame.Size = UDim2.new(0.6,0,0.22,0)
+    dialogFrame.Position = UDim2.new(0.2,0,0.68,0)
+    dialogFrame.BackgroundColor3 = Color3.fromRGB(40,40,10)
+    dialogFrame.BorderSizePixel = 4
+    dialogFrame.BorderColor3 = Color3.fromRGB(255,255,255)
+
+    local dialogText = Instance.new("TextLabel", dialogFrame)
+    dialogText.Size = UDim2.new(0.95,0,0.85,0)
+    dialogText.Position = UDim2.new(0.025,0,0.05,0)
+    dialogText.BackgroundTransparency = 1
+    dialogText.TextColor3 = Color3.fromRGB(255,255,120)
+    dialogText.TextScaled = true
+    dialogText.Font = Enum.Font.Garamond
+    dialogText.TextXAlignment = Enum.TextXAlignment.Left
+    dialogText.TextYAlignment = Enum.TextYAlignment.Top
+    dialogText.Text = ""
+
+    local artFolder = Instance.new("Folder", folder)
+    artFolder.Name = "FloweyArt"
+    renderPixelArt(artFolder, center + Vector3.new(0,18,12), floweySprite, 1.4, 12)
+
+    local function typeText(txt)
+        dialogText.Text = ""
+        for i=1,#txt do
+            dialogText.Text = string.sub(txt,1,i)
+            local ch = string.sub(txt,i,i)
+            if ch ~= ' ' then
+                playSound(soundIds.textBlip, 0.16, 1.2, dialogFrame)
+            end
+            task.wait(0.02)
+        end
+    end
+
+    local active = true
+
+    local function randomTrap()
+        local x = (math.random()-0.5) * 32
+        local p = Instance.new("Part", folder)
+        p.Size = Vector3.new(3,1,3)
+        p.Position = center + Vector3.new(x, 1, 0)
+        p.Anchored = true
+        p.BrickColor = BrickColor.new("Bright yellow")
+        p.Material = Enum.Material.Neon
+        playSound(soundIds.floweyLaugh, 0.8)
+        Debris:AddItem(p, 3)
+        applyAoE(p.Position, 3, 10)
+    end
+
+    local function floweyPhase()
+        typeText("Flowey grins and reshapes the rules of the fight.")
+        for i=1,6 do
+            randomTrap()
+            task.wait(0.3)
+        end
+    end
+
+    task.spawn(function()
+        local idx = 1
+        while active do
+            typeText(dialogLines[(idx % #dialogLines) + 1])
+            task.wait(0.5)
+            floweyPhase()
+            idx = idx + 1
+            task.wait(1.6)
+        end
+    end)
+
+    hum.Died:Connect(function()
+        active = false
+        cleanupBattleGui()
+        playSound(soundIds.death, 1.0)
+    end)
+
+    task.spawn(function()
+        task.wait(80)
+        active = false
+        cleanupBattleGui()
+    end)
 end
 
 -- ============================
@@ -415,12 +975,12 @@ function BossManager:ShowMenu()
         end)
     end
 
-    makeButton("Toriel (Full)", UDim2.new(0.15,0,0.25,0), function() Toriel:Start() end)
-    makeButton("Papyrus (Soon)", UDim2.new(0.425,0,0.25,0), function() warn("Papyrus not implemented in this commit") end)
-    makeButton("Undyne (Soon)", UDim2.new(0.7,0,0.25,0), function() warn("Undyne not implemented in this commit") end)
-    makeButton("Asgore (Soon)", UDim2.new(0.15,0,0.4,0), function() warn("Asgore not implemented in this commit") end)
-    makeButton("Flowey (Soon)", UDim2.new(0.425,0,0.4,0), function() warn("Flowey not implemented in this commit") end)
-    makeButton("Sans (Soon)", UDim2.new(0.7,0,0.4,0), function() warn("Sans not implemented in this commit") end)
+    makeButton("Toriel (Full)", UDim2.new(0.12,0,0.22,0), function() Toriel:Start() end)
+    makeButton("Papyrus (Full)", UDim2.new(0.4,0,0.22,0), function() Papyrus:Start() end)
+    makeButton("Sans (Full)", UDim2.new(0.68,0,0.22,0), function() Sans:Start() end)
+    makeButton("Undyne (Full)", UDim2.new(0.12,0,0.36,0), function() Undyne:Start() end)
+    makeButton("Asgore (Full)", UDim2.new(0.4,0,0.36,0), function() Asgore:Start() end)
+    makeButton("Flowey (Full)", UDim2.new(0.68,0,0.36,0), function() Flowey:Start() end)
 
 end
 
@@ -439,5 +999,9 @@ player.Chatted:Connect(function(msg)
         warn("3D mode restored")
     elseif msg == "/cleanup" then
         cleanupBattleGui()
+    elseif msg == "/menu" then
+        BossManager:ShowMenu()
     end
 end)
+
+return BossManager
