@@ -297,7 +297,7 @@ function Toriel:Start()
     dialogText.BackgroundTransparency = 1
     dialogText.TextColor3 = Color3.fromRGB(240,240,240)
     dialogText.TextScaled = true
-    dialogText.Font = Enum.Font.Garamond
+    dialogText.Font = Enum.Font.Arcade
     dialogText.TextXAlignment = Enum.TextXAlignment.Left
     dialogText.TextYAlignment = Enum.TextYAlignment.Top
     dialogText.Text = ""
@@ -327,7 +327,7 @@ function Toriel:Start()
     itemText.Text = "Frying Snow: 3"
     itemText.TextColor3 = Color3.fromRGB(255,255,255)
     itemText.TextScaled = true
-    itemText.Font = Enum.Font.GothamBold
+    itemText.Font = Enum.Font.Arcade
 
     -- Toriel pixel art
     local artFolder = Instance.new("Folder", folder)
@@ -445,7 +445,7 @@ function Papyrus:Start()
     dialogText.BackgroundTransparency = 1
     dialogText.TextColor3 = Color3.fromRGB(240,240,240)
     dialogText.TextScaled = true
-    dialogText.Font = Enum.Font.Garamond
+    dialogText.Font = Enum.Font.Arcade
     dialogText.TextXAlignment = Enum.TextXAlignment.Left
     dialogText.TextYAlignment = Enum.TextYAlignment.Top
     dialogText.Text = ""
@@ -554,7 +554,7 @@ function Sans:Start()
     dialogText.BackgroundTransparency = 1
     dialogText.TextColor3 = Color3.fromRGB(200,200,200)
     dialogText.TextScaled = true
-    dialogText.Font = Enum.Font.ArialBold
+    dialogText.Font = Enum.Font.Arcade
     dialogText.TextXAlignment = Enum.TextXAlignment.Left
     dialogText.TextYAlignment = Enum.TextYAlignment.Top
     dialogText.Text = ""
@@ -673,7 +673,7 @@ function Undyne:Start()
     dialogText.BackgroundTransparency = 1
     dialogText.TextColor3 = Color3.fromRGB(220,220,255)
     dialogText.TextScaled = true
-    dialogText.Font = Enum.Font.Garamond
+    dialogText.Font = Enum.Font.Arcade
     dialogText.TextXAlignment = Enum.TextXAlignment.Left
     dialogText.TextYAlignment = Enum.TextYAlignment.Top
     dialogText.Text = ""
@@ -777,7 +777,7 @@ function Asgore:Start()
     dialogText.BackgroundTransparency = 1
     dialogText.TextColor3 = Color3.fromRGB(255,200,200)
     dialogText.TextScaled = true
-    dialogText.Font = Enum.Font.Garamond
+    dialogText.Font = Enum.Font.Arcade
     dialogText.TextXAlignment = Enum.TextXAlignment.Left
     dialogText.TextYAlignment = Enum.TextYAlignment.Top
     dialogText.Text = ""
@@ -867,7 +867,7 @@ function Flowey:Start()
     dialogText.BackgroundTransparency = 1
     dialogText.TextColor3 = Color3.fromRGB(255,255,120)
     dialogText.TextScaled = true
-    dialogText.Font = Enum.Font.Garamond
+    dialogText.Font = Enum.Font.Arcade
     dialogText.TextXAlignment = Enum.TextXAlignment.Left
     dialogText.TextYAlignment = Enum.TextYAlignment.Top
     dialogText.Text = ""
@@ -956,7 +956,7 @@ function BossManager:ShowMenu()
     title.BackgroundTransparency = 1
     title.Text = "UNDERBOSS - SELECT BOSS"
     title.TextScaled = true
-    title.Font = Enum.Font.BurbankSmall
+    title.Font = Enum.Font.Arcade
     title.TextColor3 = Color3.fromRGB(255,255,255)
 
     local function makeButton(text, pos, cb)
@@ -965,7 +965,7 @@ function BossManager:ShowMenu()
         btn.Position = pos
         btn.Text = text
         btn.TextScaled = true
-        btn.Font = Enum.Font.GothamBold
+        btn.Font = Enum.Font.Arcade
         btn.BackgroundColor3 = Color3.fromRGB(40,40,40)
         btn.TextColor3 = Color3.fromRGB(255,230,120)
         btn.BorderSizePixel = 2
